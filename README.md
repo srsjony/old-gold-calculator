@@ -86,14 +86,26 @@ docs/             the deployable static site (GitHub Pages source)
 ## Pricing
 
 Free tier is the whole calculator and voucher. The ₹299/month (or ₹2,999/year)
-Shop tier is the paid layer.
+Shop tier adds saved bills, rate memory and a licence key.
+
+## Licence keys
+
+```bash
+node scripts/make-keys.mjs            # 10 random keys
+node scripts/make-keys.mjs SHOP       # the key for the body "SHOP"
+node scripts/make-keys.mjs --check OGC-SHOP-XTQY
+```
+
+Give one key per paying shop. The key is checked in the browser (a checksum,
+not a server) — a client-side gate for a ₹299 product, not a security boundary.
 
 ## Status
 
-- Engine: tested, 12/12 passing
+- Engine: tested, 17/17 passing (12 calculation + 5 licence)
 - Site: built, verified in a real browser (12.5 g / 2.5 g stones / 91.6 touch /
   4% loss / ₹7000 per g → 10.000 g net, 8.794 g fine, ₹61,558.00)
 - Voucher: verified end to end, including the ₹2 lakh compliance warning
+- Shop tier: licence gate, saved bills and rate memory verified on production
 - Offline: service worker registered and controlling
 - Payments: UPI QR + deep link live at the UPI ID `8981333855@icici`
   (taken from the user's own HUID billing app config; needs confirmation)
