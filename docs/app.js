@@ -21,7 +21,7 @@ const outFine = $('outFine');
 const outAmount = $('outAmount');
 const resultNote = $('resultNote');
 
-const chips = [...document.querySelectorAll('.chip')];
+const chips = [...document.querySelectorAll('#karatChips .chip')];
 const billWrap = $('billWrap');
 const billBody = $('billBody');
 const billFine = $('billFine');
@@ -176,3 +176,47 @@ if ('serviceWorker' in navigator) {
     navigator.serviceWorker.register('./sw.js').catch(() => {});
   });
 }
+
+// --- payment panel ------------------------------------------------------
+
+const UPI_ID = '8981333855@icici';
+const PAYEE = 'Old Gold Calculator';
+const PLANS = {
+  monthly: { amount: 299, qr: 'upi-299.png', label: '₹299' },
+  yearly: { amount: 2999, qr: 'upi-2999.png', label: '₹2,999' },
+};
+
+const payPanel = $('payPanel');
+const payQr = $('payQr');
+const payAmount = $('payAmount');
+const payLink = $('payLink');
+const planChips = [...document.querySelectorAll('.pay-switch .chip')];
+
+/** Build the upi:// deep link for a plan. */
+function upiLink(amount) {
+  const note = encodeURIComponent('Old Gold Calculator Shop plan');
+  return `upi://pay?pa=${UPI_ID}&pn=${encodeURIComponent(PAYEE)}&am=${amount}&cu=INR&tn=${note}`;
+}
+
+/** Show the payment panel for a plan. */
+function showPlan(plan) {
+  const p = PLANS[plan];
+  if (!p) return;
+  payQr.src = p.qr;
+  payQr.alt = `UPI QR code for ${p.label}`;
+  payAmount.textContent = p.label;
+  payLink.href = upiLink(p.amount);
+  planChips.forEach((c) => c.classList.toggle('active', c.dataset.plan === plan));
+}
+
+$('buyBtn').addEventListener('click', () => {
+  payPanel.hidden = false;
+  showPlan('monthly');
+  payPanel.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+
+$('payClose').addEventListener('click', () => { payPanel.hidden = true; });
+
+planChips.forEach((chip) => {
+  chip.addEventListener('click', () => showPlan(chip.dataset.plan));
+});

@@ -186,8 +186,36 @@ amount        = cornet weight × rate per gram</pre>
           <li>Daily rate memory</li>
           <li>Priority support on WhatsApp</li>
         </ul>
-        <a class="btn btn-primary" href="#pricing" id="buyBtn">Get the Shop plan</a>
-        <p class="pay-note" id="payNote">Payment link being connected.</p>
+        <button class="btn btn-primary" type="button" id="buyBtn">Pay ₹299 by UPI</button>
+        <p class="pay-note" id="payNote">UPI · Google Pay, PhonePe, Paytm, any bank app</p>
+      </div>
+    </div>
+
+    <div class="pay-panel" id="payPanel" hidden>
+      <div class="pay-head">
+        <h3>Pay for the Shop plan</h3>
+        <button class="btn btn-small btn-ghost" type="button" id="payClose">Close</button>
+      </div>
+
+      <div class="pay-body">
+        <div class="pay-qr">
+          <img id="payQr" src="upi-299.png" alt="UPI QR code for ₹299" width="200" height="200">
+        </div>
+        <div class="pay-info">
+          <p class="pay-amount" id="payAmount">₹299</p>
+          <p class="pay-to">to <strong>Old Gold Calculator</strong><br><span class="pay-vpa">8981333855@icici</span></p>
+          <a class="btn btn-primary" id="payLink" href="upi://pay?pa=8981333855@icici&amp;pn=Old%20Gold%20Calculator&amp;am=299&amp;cu=INR&amp;tn=Old%20Gold%20Calculator%20Shop%20plan">Open your UPI app</a>
+          <p class="pay-steps">
+            1. Scan the QR or tap the button.<br>
+            2. Pay the amount shown.<br>
+            3. Send the screenshot to WhatsApp to activate.
+          </p>
+        </div>
+      </div>
+
+      <div class="pay-switch">
+        <button type="button" class="chip active" data-plan="monthly">₹299 / month</button>
+        <button type="button" class="chip" data-plan="yearly">₹2,999 / year</button>
       </div>
     </div>
   </section>
