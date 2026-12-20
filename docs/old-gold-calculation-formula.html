@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Old gold calculation formula — how jewellers work out what to pay</title>
+<meta name="description" content="The old gold calculation formula Indian jewellers use: net weight, touch, fine gold, rate, deduction. Worked example and a free calculator.">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-mark">Au</span><span class="brand-name">Old Gold Calculator</span></a>
+  <nav class="topnav"><a href="index.html#calculator">Calculator</a><a href="index.html#pricing">Pricing</a></nav>
+</header>
+
+<main style="max-width:760px">
+  <article class="panel" style="margin-top:28px">
+    <p class="eyebrow">Guide</p>
+    <h1 style="margin:0 0 12px;font-size:32px;letter-spacing:-0.6px">Old gold calculation formula</h1>
+    <p class="lede">The arithmetic behind every old gold purchase, in the order a jeweller does it.</p>
+
+    <h2>The formula</h2>
+    <pre class="formula">net weight    = gross weight − stones / non-gold
+fine gold     = net weight × touch ÷ 100
+gross value   = fine gold × 24K buying rate per gram
+payable       = gross value − deduction</pre>
+
+    <h2>Worked example</h2>
+    <p>A customer brings a 12.5 g bangle with 2.5 g of stones, testing 91.6 touch, at a ₹7,000 per gram 24K rate with a 4% melt loss.</p>
+    <pre class="formula">net weight  = 12.5 − 2.5            = 10.000 g
+after loss  = 10.000 × (1 − 0.04)    =  9.600 g
+fine gold   = 9.600 × 0.916          =  8.794 g
+payable     = 8.794 × 7,000          = ₹61,558.00</pre>
+
+    <h2>What touch means</h2>
+    <p>Touch is purity as a percentage. 22K is 91.6 touch, 18K is 75.0, 14K is 58.5, 24K is 99.9. BIS fineness marks map straight onto it: 916 → 91.6, 750 → 75.0, 585 → 58.5.</p>
+
+    <h2>What the deductions are</h2>
+    <ul class="checks">
+      <li><strong>Melt loss / wastage</strong> — a percentage taken off for refining loss</li>
+      <li><strong>Purity correction</strong> — where the tested touch is below what the customer claimed</li>
+      <li><strong>Stones and non-gold parts</strong> — removed from the weight before anything else</li>
+    </ul>
+
+    <h2>Do the maths</h2>
+    <p><a class="btn btn-primary" href="index.html#calculator">Open the free calculator</a></p>
+
+    <p style="color:var(--muted);font-size:13px;margin-top:22px">
+      The fine-gold step is the same cornet-weight formula used in BIS
+      hallmarking-centre software: (weight − returnWeight) × (assay1 + 0.01 × assay2) × 0.01.
+    </p>
+  </article>
+</main>
+</body>
+</html>

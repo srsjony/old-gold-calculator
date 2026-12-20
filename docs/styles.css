@@ -225,6 +225,9 @@ input::placeholder { color: #55637a; }
 
 .footer { padding-top: 10px; color: var(--muted); font-size: 13px; }
 .footer-small { font-size: 12px; color: #6f7f96; }
+.footer-links { font-size: 13px; margin: 6px 0; }
+.footer-links a { color: var(--gold); text-decoration: none; }
+.footer-links a:hover { text-decoration: underline; }
 
 @media (max-width: 720px) {
   .grid { grid-template-columns: 1fr; }

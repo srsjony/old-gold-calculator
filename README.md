@@ -34,8 +34,24 @@ assay2 60, and the factor is 0.916.
 - Stones / non-gold weight deduction
 - Melt loss / wastage percentage deduction
 - Multi-item bill with running total
-- Print-ready quote
+- **Printable old-gold purchase voucher** with seller name, phone, PAN/ID, HUID,
+  test method, voucher number, declaration and signature lines
+- Compliance prompts: PAN/Form 60-97 and no-cash warning at ₹2 lakh and above
+- UPI payment panel (₹299/month, ₹2,999/year) with QR and `upi://` deep link
 - Installable PWA, works offline after first load
+
+## Why the voucher, not just the calculator
+
+Market validation (see `old-gold-calculator-market-validation.md`) found the
+calculator alone is a commodity — Jwero already gives one away free with the
+formula published, and every jewellery ERP has an old-gold module. What is
+missing is the **paperwork**: Google autocomplete shows recurring demand for
+"old gold purchase bill format", "old gold purchase declaration form" and
+"old gold purchase rcm".
+
+So the wedge is a free calculator that outputs a compliant, printable purchase
+voucher. The calculator is the top of the funnel; the voucher is the thing a
+shop actually needs on record.
 
 ## Run it
 
@@ -51,28 +67,34 @@ No build step. No dependencies. Plain ES modules.
 ```
 src/calc.js       calculation engine (the tested core)
 tests/calc.test.js
-site/             the deployable static site
+docs/             the deployable static site (GitHub Pages source)
   index.html
   app.js          UI wiring
   calc.js         copy of the engine (browser needs it beside app.js)
+  voucher.html    printable purchase voucher
   styles.css
   sw.js           offline cache
   manifest.json
   icon.svg
+  upi-299.png     UPI QR, ₹299/month
+  upi-2999.png    UPI QR, ₹2,999/year
 ```
 
-`src/calc.js` and `site/calc.js` must stay identical. `npm test` runs against
-`src/calc.js`; the browser loads `site/calc.js`.
+`src/calc.js` and `docs/calc.js` must stay identical. `npm test` runs against
+`src/calc.js`; the browser loads `docs/calc.js`.
 
 ## Pricing
 
-Free tier is the whole calculator. A ₹299/month Shop tier is planned for saved
-customer history, shop branding on quotes, and daily rate memory.
+Free tier is the whole calculator and voucher. The ₹299/month (or ₹2,999/year)
+Shop tier is the paid layer.
 
 ## Status
 
 - Engine: tested, 12/12 passing
 - Site: built, verified in a real browser (12.5 g / 2.5 g stones / 91.6 touch /
   4% loss / ₹7000 per g → 10.000 g net, 8.794 g fine, ₹61,558.00)
+- Voucher: verified end to end, including the ₹2 lakh compliance warning
 - Offline: service worker registered and controlling
-- Payments: not connected yet
+- Payments: UPI QR + deep link live at the UPI ID `8981333855@icici`
+  (taken from the user's own HUID billing app config; needs confirmation)
+- Gateway (Razorpay/Cashfree): not applied for yet, needs the user's KYC

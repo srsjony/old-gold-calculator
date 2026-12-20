@@ -1,7 +1,7 @@
 /* Old Gold Calculator — offline cache.
  * Cache-first for the app shell so the calculator keeps working with no network.
  */
-const CACHE = 'old-gold-calc-v3';
+const CACHE = 'old-gold-calc-v4';
 const ASSETS = [
   './',
   './index.html',
@@ -13,6 +13,8 @@ const ASSETS = [
   './voucher.html',
   './upi-299.png',
   './upi-2999.png',
+  './old-gold-purchase-bill-format.html',
+  './old-gold-calculation-formula.html',
 ];
 
 self.addEventListener('install', (event) => {
