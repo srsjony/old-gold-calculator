@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://srsjony.github.io/old-gold-calculator/sitemap.xml
