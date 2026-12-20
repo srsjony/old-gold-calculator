@@ -363,3 +363,4 @@ rate.addEventListener('change', () => {
 });
 
 renderShopState();
+renderCompliance();
