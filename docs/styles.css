@@ -74,6 +74,7 @@ main { max-width: 980px; margin: 0 auto; padding: 0 20px 60px; }
 .lede { margin: 0 0 22px; max-width: 620px; color: var(--muted); font-size: 17px; }
 .hero-cta { display: flex; flex-wrap: wrap; gap: 10px; }
 .hero-note { margin: 14px 0 0; color: var(--muted); font-size: 13px; }
+.hero-share { display: flex; gap: 8px; margin: 12px 0 0; }
 
 .btn {
   display: inline-flex; align-items: center; justify-content: center;

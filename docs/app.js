@@ -364,3 +364,26 @@ rate.addEventListener('change', () => {
 
 renderShopState();
 renderCompliance();
+
+// --- share --------------------------------------------------------------
+
+const SHARE_TEXT = 'Free old gold purchase calculator + printable voucher for jewellers: ';
+const SHARE_URL = 'https://srsjony.github.io/old-gold-calculator/';
+
+const waShare = $('waShare');
+if (waShare) {
+  waShare.href = `https://wa.me/?text=${encodeURIComponent(SHARE_TEXT + SHARE_URL)}`;
+}
+
+const copyLink = $('copyLink');
+if (copyLink) {
+  copyLink.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(SHARE_URL);
+      copyLink.textContent = 'Copied ✓';
+      setTimeout(() => { copyLink.textContent = 'Copy link'; }, 1400);
+    } catch {
+      copyLink.textContent = SHARE_URL;
+    }
+  });
+}
