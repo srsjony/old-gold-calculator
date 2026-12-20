@@ -21,6 +21,16 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://srsjony.github.io/old-gold-calculator/gold-wastage-calculator.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://srsjony.github.io/old-gold-calculator/old-gold-purchase-rcm.html</loc>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://srsjony.github.io/old-gold-calculator/faq.html</loc>
     <changefreq>monthly</changefreq>
     <priority>0.6</priority>
