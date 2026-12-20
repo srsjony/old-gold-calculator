@@ -217,6 +217,12 @@ input::placeholder { color: #55637a; }
 .pay-steps { margin: 14px 0 0; color: var(--muted); font-size: 13px; line-height: 1.7; }
 .pay-switch { display: flex; gap: 8px; margin-top: 16px; }
 
+.voucher-block { margin-top: 22px; border-top: 1px solid var(--line); padding-top: 18px; }
+.voucher-block h3 { margin: 0 0 6px; font-size: 16px; }
+.voucher-lede { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+.compliance-note { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
+.compliance-note.warn { color: #f0a35e; }
+
 .footer { padding-top: 10px; color: var(--muted); font-size: 13px; }
 .footer-small { font-size: 12px; color: #6f7f96; }
 

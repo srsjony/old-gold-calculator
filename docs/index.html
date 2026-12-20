@@ -136,6 +136,52 @@
         </tfoot>
       </table>
     </div>
+
+    <div class="voucher-block">
+      <h3>Purchase voucher</h3>
+      <p class="voucher-lede">
+        A printable old-gold purchase voucher with the seller details and compliance
+        fields a shop needs on record.
+      </p>
+
+      <div class="grid">
+        <div class="field">
+          <label for="sellerName">Seller name</label>
+          <input id="sellerName" type="text" placeholder="Customer name" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="sellerPhone">Seller phone</label>
+          <input id="sellerPhone" type="tel" placeholder="Mobile number" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="sellerId">ID / PAN</label>
+          <input id="sellerId" type="text" placeholder="PAN or Aadhaar last 4" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="huid">HUID (if hallmarked)</label>
+          <input id="huid" type="text" placeholder="6-character HUID" maxlength="6" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="shopName">Your shop name</label>
+          <input id="shopName" type="text" placeholder="Shown on the voucher" autocomplete="off">
+        </div>
+        <div class="field">
+          <label for="testMethod">Purity test method</label>
+          <select id="testMethod">
+            <option value="XRF">XRF</option>
+            <option value="Touchstone">Touchstone</option>
+            <option value="Fire assay">Fire assay</option>
+            <option value="Declared">Declared by seller</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="voucherBtn" class="btn btn-primary" type="button">Print purchase voucher</button>
+      </div>
+
+      <p class="compliance-note" id="complianceNote"></p>
+    </div>
   </section>
 
   <section id="how" class="panel panel-quiet">

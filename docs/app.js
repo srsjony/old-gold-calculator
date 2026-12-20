@@ -139,6 +139,7 @@ function renderBill() {
   const totals = quoteAll(bill.map(({ label, ...rest }) => rest));
   billFine.textContent = totals.totalFine.toFixed(3);
   billAmount.textContent = `₹${formatINR(totals.totalAmount)}`;
+  renderCompliance();
 }
 
 /** Reset the form. */
@@ -208,6 +209,48 @@ function showPlan(plan) {
   payLink.href = upiLink(p.amount);
   planChips.forEach((c) => c.classList.toggle('active', c.dataset.plan === plan));
 }
+
+// --- purchase voucher ---------------------------------------------------
+
+/** Compliance note under the voucher button. */
+function renderCompliance() {
+  const note = $('complianceNote');
+  if (!note) return;
+  const total = bill.reduce((s, l) => s + l.amount, 0);
+  const bits = [];
+  if (total >= 200000) bits.push('₹2 lakh or more: PAN (or Form 60/97) required; cash payment not allowed — use bank transfer or UPI.');
+  if (bill.length === 0) bits.push('Add at least one item to the bill, then print the voucher.');
+  note.textContent = bits.join(' ');
+  note.classList.toggle('warn', total >= 200000);
+}
+
+/** Build the voucher payload and open the printable sheet. */
+function openVoucher() {
+  if (bill.length === 0) {
+    resultNote.textContent = 'Add at least one item to the bill first.';
+    resultNote.classList.add('warn');
+    return;
+  }
+  const totals = quoteAll(bill.map(({ label, ...rest }) => rest));
+  const now = new Date();
+  const payload = {
+    shop: $('shopName').value.trim(),
+    seller: $('sellerName').value.trim(),
+    phone: $('sellerPhone').value.trim(),
+    id: $('sellerId').value.trim(),
+    huid: $('huid').value.trim().toUpperCase(),
+    method: $('testMethod').value,
+    date: now.toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' }),
+    vno: `${now.getFullYear()}${String(now.getMonth() + 1).padStart(2, '0')}${String(now.getDate()).padStart(2, '0')}-${String(Math.floor(Math.random() * 9000) + 1000)}`,
+    lines: bill,
+    totalFine: totals.totalFine,
+    totalAmount: totals.totalAmount,
+  };
+  sessionStorage.setItem('ogc-voucher', JSON.stringify(payload));
+  window.open('voucher.html', '_blank');
+}
+
+$('voucherBtn').addEventListener('click', openVoucher);
 
 $('buyBtn').addEventListener('click', () => {
   payPanel.hidden = false;
