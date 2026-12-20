@@ -1,0 +1,11 @@
+{
+  "name": "old-gold-calculator",
+  "version": "1.0.0",
+  "description": "Old gold purchase calculator for Indian jewellers and hallmarking centres.",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "test": "node --test tests/calc.test.js",
+    "serve": "npx --yes serve site -l 4173"
+  }
+}

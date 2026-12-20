@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Old Gold Calculator — instant old gold purchase quote for jewellers</title>
+<meta name="description" content="Free old gold purchase calculator for Indian jewellers. Enter weight, purity and rate; get fine gold weight and payable amount in seconds. Works offline.">
+<meta name="theme-color" content="#0d1117">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#top">
+    <span class="brand-mark">Au</span>
+    <span class="brand-name">Old Gold Calculator</span>
+  </a>
+  <nav class="topnav">
+    <a href="#calculator">Calculator</a>
+    <a href="#how">How it works</a>
+    <a href="#pricing">Pricing</a>
+  </nav>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <p class="eyebrow">For jewellers &amp; hallmarking centres</p>
+    <h1>Old gold purchase, quoted in seconds.</h1>
+    <p class="lede">
+      Weigh it, pick the purity, set your rate. The calculator gives you net weight,
+      fine gold weight and the exact amount payable — using the same cornet-weight
+      formula your hallmarking software uses.
+    </p>
+    <div class="hero-cta">
+      <a class="btn btn-primary" href="#calculator">Open the calculator</a>
+      <a class="btn btn-ghost" href="#how">See the formula</a>
+    </div>
+    <p class="hero-note">No sign-up. No install. Works offline once loaded.</p>
+  </section>
+
+  <section id="calculator" class="panel">
+    <div class="panel-head">
+      <h2>Calculator</h2>
+      <button id="resetBtn" class="btn btn-small btn-ghost" type="button">Reset</button>
+    </div>
+
+    <div class="grid">
+
+      <div class="field">
+        <label for="gross">Gross weight <span class="unit">g</span></label>
+        <input id="gross" type="number" inputmode="decimal" min="0" step="0.001" placeholder="0.000" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="stones">Stones / non-gold <span class="unit">g</span></label>
+        <input id="stones" type="number" inputmode="decimal" min="0" step="0.001" placeholder="0.000" autocomplete="off">
+      </div>
+
+      <div class="field field-wide">
+        <span class="label">Purity</span>
+        <div class="purity-row">
+          <div class="chips" id="karatChips" role="group" aria-label="Karat">
+            <button type="button" class="chip" data-karat="24">24K</button>
+            <button type="button" class="chip" data-karat="22">22K</button>
+            <button type="button" class="chip" data-karat="18">18K</button>
+            <button type="button" class="chip" data-karat="14">14K</button>
+            <button type="button" class="chip" data-karat="9">9K</button>
+          </div>
+          <div class="purity-inputs">
+            <label class="mini" for="touch">Touch <span class="unit">%</span></label>
+            <input id="touch" type="number" inputmode="decimal" min="0" max="100" step="0.01" placeholder="91.60" autocomplete="off">
+            <label class="mini" for="fineness">Fineness</label>
+            <select id="fineness">
+              <option value="">—</option>
+              <option value="999">999</option>
+              <option value="995">995</option>
+              <option value="916">916</option>
+              <option value="875">875</option>
+              <option value="835">835</option>
+              <option value="750">750</option>
+              <option value="708">708</option>
+              <option value="585">585</option>
+              <option value="417">417</option>
+              <option value="375">375</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="rate">Your 24K buying rate <span class="unit">₹ / g</span></label>
+        <input id="rate" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0.00" autocomplete="off">
+      </div>
+
+      <div class="field">
+        <label for="loss">Melt loss / wastage <span class="unit">%</span></label>
+        <input id="loss" type="number" inputmode="decimal" min="0" max="100" step="0.01" placeholder="0.00" autocomplete="off">
+      </div>
+
+    </div>
+
+    <div class="result" id="result" aria-live="polite">
+      <div class="result-cell">
+        <span class="result-label">Net gold weight</span>
+        <span class="result-value" id="outNet">0.000 <small>g</small></span>
+      </div>
+      <div class="result-cell">
+        <span class="result-label">Fine gold (cornet)</span>
+        <span class="result-value" id="outFine">0.000 <small>g</small></span>
+      </div>
+      <div class="result-cell result-amount">
+        <span class="result-label">Amount payable</span>
+        <span class="result-value" id="outAmount">₹0.00</span>
+      </div>
+    </div>
+
+    <p class="result-note" id="resultNote">Enter gross weight, purity and rate to see the quote.</p>
+
+    <div class="actions">
+      <button id="addLineBtn" class="btn btn-primary" type="button">Add to bill</button>
+      <button id="printBtn" class="btn btn-ghost" type="button">Print quote</button>
+    </div>
+
+    <div id="billWrap" class="bill" hidden>
+      <h3>Bill</h3>
+      <table class="bill-table">
+        <thead>
+          <tr><th>#</th><th>Weight</th><th>Touch</th><th>Fine g</th><th>Amount</th><th></th></tr>
+        </thead>
+        <tbody id="billBody"></tbody>
+        <tfoot>
+          <tr><td colspan="3">Total</td><td id="billFine">0.000</td><td id="billAmount">₹0.00</td><td></td></tr>
+        </tfoot>
+      </table>
+    </div>
+  </section>
+
+  <section id="how" class="panel panel-quiet">
+    <h2>How the calculation works</h2>
+    <p>
+      The fine gold weight — what the trade calls <em>cornet weight</em> — is the only
+      number that matters when you buy old gold. It is what you multiply by your rate.
+    </p>
+    <pre class="formula">net weight   = gross weight − stones / non-gold
+cornet weight = net weight × touch ÷ 100
+amount        = cornet weight × rate per gram</pre>
+    <p>
+      With a melt loss or wastage deduction, the net weight is reduced by that
+      percentage before the purity is applied. Touch is stored the way hallmarking
+      software stores it: a whole part and a two-digit decimal part, so 91.6% is
+      held as 91 and 60.
+    </p>
+    <ul class="checks">
+      <li>22K = 91.6 touch &nbsp;·&nbsp; 18K = 75.0 &nbsp;·&nbsp; 14K = 58.5 &nbsp;·&nbsp; 24K = 99.9</li>
+      <li>BIS fineness marks 916, 750, 585, 417 map straight to touch</li>
+      <li>Amounts rounded to the paise; weights to the milligram</li>
+    </ul>
+  </section>
+
+  <section id="pricing" class="panel panel-quiet">
+    <h2>Pricing</h2>
+    <p class="pricing-lede">The calculator is free to use. If it saves you time at the counter, the paid tier adds the things a shop needs.</p>
+    <div class="plans">
+      <div class="plan">
+        <h3>Free</h3>
+        <p class="price">₹0</p>
+        <ul>
+          <li>Unlimited quotes</li>
+          <li>Karat, touch and fineness purity</li>
+          <li>Melt loss deduction</li>
+          <li>Multi-item bill</li>
+          <li>Print quote</li>
+          <li>Works offline</li>
+        </ul>
+      </div>
+      <div class="plan plan-pro">
+        <h3>Shop <span class="tag">₹299 / month</span></h3>
+        <p class="price">₹299<small>/mo</small></p>
+        <ul>
+          <li>Everything in Free</li>
+          <li>Saved customer &amp; item history</li>
+          <li>Your shop name and logo on the printed quote</li>
+          <li>Daily rate memory</li>
+          <li>Priority support on WhatsApp</li>
+        </ul>
+        <a class="btn btn-primary" href="#pricing" id="buyBtn">Get the Shop plan</a>
+        <p class="pay-note" id="payNote">Payment link being connected.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <p>Old Gold Calculator — built for Indian jewellers and hallmarking centres.</p>
+    <p class="footer-small">Figures are a calculation aid. Check your own rates and deductions before paying.</p>
+  </footer>
+
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
