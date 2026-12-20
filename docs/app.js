@@ -7,6 +7,7 @@ import {
   round,
 } from './calc.js';
 import * as shop from './shop.js';
+import * as analytics from './analytics.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -30,6 +31,9 @@ const billAmount = $('billAmount');
 
 /** Lines added to the bill. */
 let bill = [];
+
+/** Funnel: count only the first completed quote per page load. */
+let quotedOnce = false;
 
 /** Read a numeric field, defaulting to 0. */
 function num(el) {
@@ -90,6 +94,7 @@ function render() {
   }
 
   const q = res.value;
+  if (!quotedOnce) { quotedOnce = true; analytics.hit('quotes'); }
   outNet.innerHTML = `${q.netWeight.toFixed(3)} <small>g</small>`;
   outFine.innerHTML = `${q.fineWeight.toFixed(3)} <small>g</small>`;
   outAmount.textContent = `₹${formatINR(q.amount)}`;
@@ -248,6 +253,7 @@ function openVoucher() {
     totalAmount: totals.totalAmount,
   };
   sessionStorage.setItem('ogc-voucher', JSON.stringify(payload));
+  analytics.hit('vouchers');
   window.open('voucher.html', '_blank');
 }
 
@@ -387,3 +393,8 @@ if (copyLink) {
     }
   });
 }
+
+// --- funnel counters (no cookies, no PII) -------------------------------
+
+analytics.hit('views');
+$('buyBtn').addEventListener('click', () => analytics.hit('pay_clicks'));

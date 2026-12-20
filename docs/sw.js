@@ -1,7 +1,7 @@
 /* Old Gold Calculator — offline cache.
  * Cache-first for the app shell so the calculator keeps working with no network.
  */
-const CACHE = 'old-gold-calc-v8';
+const CACHE = 'old-gold-calc-v9';
 const ASSETS = [
   './',
   './index.html',
@@ -10,6 +10,7 @@ const ASSETS = [
   './calc.js',
   './shop.js',
   './license.js',
+  './analytics.js',
   './manifest.json',
   './icon.svg',
   './voucher.html',
