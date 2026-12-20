@@ -255,7 +255,9 @@ amount        = cornet weight × rate per gram</pre>
         <p class="price">₹299<small>/mo</small></p>
         <ul>
           <li>Everything in Free</li>
-          <li>Saved customer &amp; item history</li>
+          <li>Saved purchase register on your device</li>
+          <li>Search past bills by seller, date or amount</li>
+          <li>Export the register to CSV for your accountant</li>
           <li>Reopen a saved bill</li>
           <li>Daily rate memory</li>
           <li>Priority support on WhatsApp</li>
@@ -309,6 +311,13 @@ amount        = cornet weight × rate per gram</pre>
       <button id="shopOffBtn" class="btn btn-small btn-ghost" type="button">Sign out</button>
     </div>
     <p class="result-note" id="shopEmpty">No saved bills yet. Add items to the bill, then press “Save bill”.</p>
+
+    <div class="register-bar">
+      <input id="shopSearch" type="search" placeholder="Search seller, date or amount…" autocomplete="off" aria-label="Search saved bills">
+      <button id="exportCsv" class="btn btn-small btn-ghost" type="button">Export CSV</button>
+    </div>
+    <p class="register-total" id="shopTotal"></p>
+
     <div id="shopBills"></div>
   </section>
 

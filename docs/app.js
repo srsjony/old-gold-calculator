@@ -292,13 +292,34 @@ function renderShopState() {
   }
 }
 
-/** Draw the saved-bills list. */
+/** Draw the saved-bills list, filtered by the register search. */
 function renderSavedBills() {
-  const bills = shop.listBills();
+  const all = shop.listBills();
+  const q = ($('shopSearch')?.value || '').trim().toLowerCase();
+  const bills = q
+    ? all.filter((b) => {
+        const when = new Date(b.savedAt).toLocaleString('en-IN').toLowerCase();
+        return (b.seller || '').toLowerCase().includes(q)
+          || when.includes(q)
+          || String(b.totalAmount).includes(q);
+      })
+    : all;
+
   shopEmpty.hidden = bills.length > 0;
   shopBills.innerHTML = '';
 
+  const totalEl = $('shopTotal');
+  if (totalEl) {
+    const sum = bills.reduce((s, b) => s + Number(b.totalAmount || 0), 0);
+    const fine = bills.reduce((s, b) => s + Number(b.totalFine || 0), 0);
+    totalEl.textContent = bills.length
+      ? `${bills.length} bill(s) · ${fine.toFixed(3)} g fine · ₹${formatINR(sum)}`
+      : '';
+  }
+
   bills.forEach((b, i) => {
+    // When a search is active, i is a filtered index — map back to the real one.
+    const realIndex = all.indexOf(b);
     const row = document.createElement('div');
     row.className = 'saved-bill';
     const when = new Date(b.savedAt).toLocaleString('en-IN', {
@@ -311,8 +332,8 @@ function renderSavedBills() {
       </div>
       <div class="sb-actions">
         <span class="sb-amount">₹${formatINR(b.totalAmount)}</span>
-        <button class="btn btn-small btn-ghost" type="button" data-load="${i}">Load</button>
-        <button class="btn btn-small btn-ghost" type="button" data-del="${i}">✕</button>
+        <button class="btn btn-small btn-ghost" type="button" data-load="${realIndex}">Load</button>
+        <button class="btn btn-small btn-ghost" type="button" data-del="${realIndex}">✕</button>
       </div>`;
     row.querySelector('[data-load]').addEventListener('click', () => {
       bill = b.lines.slice();
@@ -320,11 +341,50 @@ function renderSavedBills() {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
     row.querySelector('[data-del]').addEventListener('click', () => {
-      shop.deleteBill(i);
+      shop.deleteBill(realIndex);
       renderSavedBills();
     });
     shopBills.appendChild(row);
   });
+}
+
+/** CSV-escape one cell. */
+function csvCell(v) {
+  const s = String(v ?? '');
+  return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
+}
+
+/** Export the saved bills as a CSV register. */
+function exportCsv() {
+  const bills = shop.listBills();
+  if (bills.length === 0) return;
+
+  const head = [
+    'saved_at', 'seller', 'items', 'gross_g', 'stones_g', 'net_g',
+    'touch', 'loss_pct', 'fine_g', 'rate_per_g', 'amount',
+  ];
+  const rows = [head.join(',')];
+
+  bills.forEach((b) => {
+    (b.lines || []).forEach((l) => {
+      rows.push([
+        b.savedAt, csvCell(b.seller || ''), 1,
+        l.grossWeight, l.returnWeight, l.netWeight, l.touch,
+        l.meltLossPct, l.fineWeight, l.ratePerGram, l.amount,
+      ].join(','));
+    });
+  });
+
+  const blob = new Blob([rows.join('\n')], { type: 'text/csv;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = `old-gold-register-${new Date().toISOString().slice(0, 10)}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(url);
+  analytics.hit('exports');
 }
 
 /** Minimal HTML escape for seller names. */
@@ -343,6 +403,9 @@ saveBillBtn.addEventListener('click', () => {
     totalFine: totals.totalFine,
     totalAmount: totals.totalAmount,
   });
+  // Start the next customer on a clean counter.
+  bill = [];
+  renderBill();
   renderSavedBills();
   saveBillBtn.textContent = 'Saved ✓';
   setTimeout(() => { saveBillBtn.textContent = 'Save bill'; }, 1400);
@@ -362,6 +425,9 @@ $('shopOffBtn').addEventListener('click', () => {
   shop.deactivate();
   renderShopState();
 });
+
+$('shopSearch')?.addEventListener('input', renderSavedBills);
+$('exportCsv')?.addEventListener('click', exportCsv);
 
 // Remember the rate for next time (shop tier only).
 rate.addEventListener('change', () => {

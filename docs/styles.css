@@ -241,6 +241,10 @@ input::placeholder { color: #55637a; }
 .saved-bill .sb-amount { font-weight: 700; font-variant-numeric: tabular-nums; }
 .saved-bill .sb-actions { display: flex; gap: 6px; }
 
+.register-bar { display: flex; gap: 8px; margin: 12px 0 8px; }
+.register-bar input { flex: 1; }
+.register-total { margin: 0 0 10px; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
 .footer { padding-top: 10px; color: var(--muted); font-size: 13px; }
 .footer-small { font-size: 12px; color: #6f7f96; }
 .footer-links { font-size: 13px; margin: 6px 0; }
