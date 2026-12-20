@@ -86,7 +86,13 @@ docs/             the deployable static site (GitHub Pages source)
 ## Pricing
 
 Free tier is the whole calculator and voucher. The ₹299/month (or ₹2,999/year)
-Shop tier adds saved bills, rate memory and a licence key.
+Shop tier adds a saved purchase register (search, running total, CSV export),
+rate memory and a licence key.
+
+**Honest position:** the calculator alone is a commodity — Jwero gives one away
+free and every jewellery ERP has an old-gold module. The paid object is the
+record: a searchable, exportable purchase register a shop can produce at a BIS
+audit. The free calculator is the front door; the register is the product.
 
 ## Licence keys
 
