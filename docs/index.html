@@ -122,6 +122,7 @@
     <div class="actions">
       <button id="addLineBtn" class="btn btn-primary" type="button">Add to bill</button>
       <button id="printBtn" class="btn btn-ghost" type="button">Print quote</button>
+      <button id="saveBillBtn" class="btn btn-ghost" type="button" hidden>Save bill</button>
     </div>
 
     <div id="billWrap" class="bill" hidden>
@@ -228,7 +229,7 @@ amount        = cornet weight × rate per gram</pre>
         <ul>
           <li>Everything in Free</li>
           <li>Saved customer &amp; item history</li>
-          <li>Your shop name and logo on the printed quote</li>
+          <li>Reopen a saved bill</li>
           <li>Daily rate memory</li>
           <li>Priority support on WhatsApp</li>
         </ul>
@@ -263,7 +264,25 @@ amount        = cornet weight × rate per gram</pre>
         <button type="button" class="chip active" data-plan="monthly">₹299 / month</button>
         <button type="button" class="chip" data-plan="yearly">₹2,999 / year</button>
       </div>
+
+      <div class="licence-row">
+        <label for="licenceKey">Already paid? Enter your key</label>
+        <div class="licence-inputs">
+          <input id="licenceKey" type="text" placeholder="OGC-XXXX-XXXX" autocomplete="off" spellcheck="false">
+          <button class="btn btn-small btn-primary" type="button" id="licenceBtn">Activate</button>
+        </div>
+        <p class="pay-note" id="licenceNote">The key is sent to you on WhatsApp after payment.</p>
+      </div>
     </div>
+  </section>
+
+  <section id="shop" class="panel" hidden>
+    <div class="panel-head">
+      <h2>Shop — saved bills</h2>
+      <button id="shopOffBtn" class="btn btn-small btn-ghost" type="button">Sign out</button>
+    </div>
+    <p class="result-note" id="shopEmpty">No saved bills yet. Add items to the bill, then press “Save bill”.</p>
+    <div id="shopBills"></div>
   </section>
 
   <footer class="footer">

@@ -223,6 +223,23 @@ input::placeholder { color: #55637a; }
 .compliance-note { margin: 12px 0 0; font-size: 13px; color: var(--muted); }
 .compliance-note.warn { color: #f0a35e; }
 
+.licence-row { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 14px; }
+.licence-row label { display: block; margin-bottom: 6px; }
+.licence-inputs { display: flex; gap: 8px; }
+.licence-inputs input { max-width: 220px; font-family: ui-monospace, Consolas, monospace; letter-spacing: 0.5px; }
+.licence-inputs input.ok { border-color: var(--green); }
+.licence-inputs input.bad { border-color: #f06a6a; }
+
+.saved-bill {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  padding: 10px 12px; margin-bottom: 8px;
+  background: #0f151f; border: 1px solid var(--line); border-radius: 9px;
+  font-size: 13px;
+}
+.saved-bill .sb-meta { color: var(--muted); font-size: 12px; }
+.saved-bill .sb-amount { font-weight: 700; font-variant-numeric: tabular-nums; }
+.saved-bill .sb-actions { display: flex; gap: 6px; }
+
 .footer { padding-top: 10px; color: var(--muted); font-size: 13px; }
 .footer-small { font-size: 12px; color: #6f7f96; }
 .footer-links { font-size: 13px; margin: 6px 0; }

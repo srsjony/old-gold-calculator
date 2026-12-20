@@ -6,6 +6,7 @@ import {
   formatINR,
   round,
 } from './calc.js';
+import * as shop from './shop.js';
 
 const $ = (id) => document.getElementById(id);
 
@@ -263,3 +264,102 @@ $('payClose').addEventListener('click', () => { payPanel.hidden = true; });
 planChips.forEach((chip) => {
   chip.addEventListener('click', () => showPlan(chip.dataset.plan));
 });
+
+// --- shop tier ----------------------------------------------------------
+
+const shopPanel = $('shop');
+const shopBills = $('shopBills');
+const shopEmpty = $('shopEmpty');
+const saveBillBtn = $('saveBillBtn');
+const licenceKey = $('licenceKey');
+const licenceNote = $('licenceNote');
+
+/** Reflect the licence state in the UI. */
+function renderShopState() {
+  const on = shop.isActive();
+  shopPanel.hidden = !on;
+  saveBillBtn.hidden = !on;
+  if (on) {
+    const r = shop.lastRate();
+    if (r && !rate.value) rate.value = r;
+    renderSavedBills();
+  }
+}
+
+/** Draw the saved-bills list. */
+function renderSavedBills() {
+  const bills = shop.listBills();
+  shopEmpty.hidden = bills.length > 0;
+  shopBills.innerHTML = '';
+
+  bills.forEach((b, i) => {
+    const row = document.createElement('div');
+    row.className = 'saved-bill';
+    const when = new Date(b.savedAt).toLocaleString('en-IN', {
+      day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit',
+    });
+    row.innerHTML = `
+      <div>
+        <div>${b.seller ? escapeHtml(b.seller) : 'Unnamed'} · ${b.lines.length} item(s)</div>
+        <div class="sb-meta">${when} · ${Number(b.totalFine).toFixed(3)} g fine</div>
+      </div>
+      <div class="sb-actions">
+        <span class="sb-amount">₹${formatINR(b.totalAmount)}</span>
+        <button class="btn btn-small btn-ghost" type="button" data-load="${i}">Load</button>
+        <button class="btn btn-small btn-ghost" type="button" data-del="${i}">✕</button>
+      </div>`;
+    row.querySelector('[data-load]').addEventListener('click', () => {
+      bill = b.lines.slice();
+      renderBill();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+    row.querySelector('[data-del]').addEventListener('click', () => {
+      shop.deleteBill(i);
+      renderSavedBills();
+    });
+    shopBills.appendChild(row);
+  });
+}
+
+/** Minimal HTML escape for seller names. */
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+  ));
+}
+
+saveBillBtn.addEventListener('click', () => {
+  if (bill.length === 0) return;
+  const totals = quoteAll(bill.map(({ label, ...rest }) => rest));
+  shop.saveBill({
+    seller: $('sellerName').value.trim(),
+    lines: bill,
+    totalFine: totals.totalFine,
+    totalAmount: totals.totalAmount,
+  });
+  renderSavedBills();
+  saveBillBtn.textContent = 'Saved ✓';
+  setTimeout(() => { saveBillBtn.textContent = 'Save bill'; }, 1400);
+});
+
+$('licenceBtn').addEventListener('click', () => {
+  const ok = shop.activate(licenceKey.value);
+  licenceKey.classList.toggle('ok', ok);
+  licenceKey.classList.toggle('bad', !ok);
+  licenceNote.textContent = ok
+    ? 'Shop tier active on this device.'
+    : 'That key is not valid. Check for typos.';
+  if (ok) renderShopState();
+});
+
+$('shopOffBtn').addEventListener('click', () => {
+  shop.deactivate();
+  renderShopState();
+});
+
+// Remember the rate for next time (shop tier only).
+rate.addEventListener('change', () => {
+  if (shop.isActive() && num(rate) > 0) shop.rememberRate(num(rate));
+});
+
+renderShopState();
