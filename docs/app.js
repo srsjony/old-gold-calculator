@@ -1,0 +1,178 @@
+import {
+  quote,
+  quoteAll,
+  touchFromKarat,
+  touchFromFineness,
+  formatINR,
+  round,
+} from './calc.js';
+
+const $ = (id) => document.getElementById(id);
+
+const gross = $('gross');
+const stones = $('stones');
+const touch = $('touch');
+const fineness = $('fineness');
+const rate = $('rate');
+const loss = $('loss');
+
+const outNet = $('outNet');
+const outFine = $('outFine');
+const outAmount = $('outAmount');
+const resultNote = $('resultNote');
+
+const chips = [...document.querySelectorAll('.chip')];
+const billWrap = $('billWrap');
+const billBody = $('billBody');
+const billFine = $('billFine');
+const billAmount = $('billAmount');
+
+/** Lines added to the bill. */
+let bill = [];
+
+/** Read a numeric field, defaulting to 0. */
+function num(el) {
+  const v = Number(el.value);
+  return Number.isFinite(v) ? v : 0;
+}
+
+/** Highlight the chip matching the current touch value. */
+function syncChips() {
+  const t = num(touch);
+  chips.forEach((chip) => {
+    const k = Number(chip.dataset.karat);
+    chip.classList.toggle('active', Math.abs(touchFromKarat(k) - t) < 0.005);
+  });
+}
+
+/** Validate and compute the current quote. Returns null when incomplete. */
+function currentQuote() {
+  const g = num(gross);
+  const s = num(stones);
+  const t = num(touch);
+  const r = num(rate);
+  const l = num(loss);
+
+  if (g <= 0) return { incomplete: 'Enter a gross weight to get a quote.' };
+  if (s > g) return { error: 'Stones / non-gold weight cannot exceed the gross weight.' };
+  if (t <= 0 || t > 100) return { error: 'Enter a purity (touch) between 0 and 100.' };
+  if (r <= 0) return { incomplete: 'Enter your 24K buying rate per gram.' };
+
+  return { value: quote({ grossWeight: g, returnWeight: s, touch: t, ratePerGram: r, meltLossPct: l }) };
+}
+
+/** Render the live result panel. */
+function render() {
+  syncChips();
+
+  const res = currentQuote();
+
+  if (res.error) {
+    outNet.innerHTML = '—';
+    outFine.innerHTML = '—';
+    outAmount.textContent = '—';
+    resultNote.textContent = res.error;
+    resultNote.classList.add('warn');
+    return;
+  }
+
+  if (res.incomplete) {
+    const g = num(gross);
+    const s = num(stones);
+    const t = num(touch);
+    outNet.innerHTML = g > 0 ? `${round(Math.max(g - s, 0), 3).toFixed(3)} <small>g</small>` : '0.000 <small>g</small>';
+    outFine.innerHTML = g > 0 && t > 0 ? `${round((g - s) * t / 100, 3).toFixed(3)} <small>g</small>` : '0.000 <small>g</small>';
+    outAmount.textContent = '₹0.00';
+    resultNote.textContent = res.incomplete;
+    resultNote.classList.remove('warn');
+    return;
+  }
+
+  const q = res.value;
+  outNet.innerHTML = `${q.netWeight.toFixed(3)} <small>g</small>`;
+  outFine.innerHTML = `${q.fineWeight.toFixed(3)} <small>g</small>`;
+  outAmount.textContent = `₹${formatINR(q.amount)}`;
+  resultNote.classList.remove('warn');
+  resultNote.textContent =
+    `${q.netWeight.toFixed(3)} g net at ${q.touch} touch` +
+    (q.meltLossPct > 0 ? `, after ${q.meltLossPct}% melt loss` : '') +
+    ` = ${q.fineWeight.toFixed(3)} g fine × ₹${formatINR(q.ratePerGram)}/g.`;
+}
+
+/** Add the current quote to the bill. */
+function addLine() {
+  const res = currentQuote();
+  if (!res.value) {
+    resultNote.textContent = res.error || res.incomplete || 'Nothing to add yet.';
+    resultNote.classList.add('warn');
+    return;
+  }
+  bill.push({ ...res.value, label: `Item ${bill.length + 1}` });
+  renderBill();
+}
+
+/** Draw the bill table and totals. */
+function renderBill() {
+  if (bill.length === 0) {
+    billWrap.hidden = true;
+    return;
+  }
+  billWrap.hidden = false;
+  billBody.innerHTML = '';
+
+  bill.forEach((line, i) => {
+    const tr = document.createElement('tr');
+    tr.innerHTML = `
+      <td>${i + 1}</td>
+      <td>${line.netWeight.toFixed(3)} g</td>
+      <td>${line.touch}</td>
+      <td>${line.fineWeight.toFixed(3)}</td>
+      <td>₹${formatINR(line.amount)}</td>
+      <td><button class="rm" type="button" aria-label="Remove line ${i + 1}">✕</button></td>`;
+    tr.querySelector('.rm').addEventListener('click', () => {
+      bill.splice(i, 1);
+      renderBill();
+    });
+    billBody.appendChild(tr);
+  });
+
+  const totals = quoteAll(bill.map(({ label, ...rest }) => rest));
+  billFine.textContent = totals.totalFine.toFixed(3);
+  billAmount.textContent = `₹${formatINR(totals.totalAmount)}`;
+}
+
+/** Reset the form. */
+function reset() {
+  [gross, stones, touch, fineness, rate, loss].forEach((el) => { el.value = ''; });
+  render();
+}
+
+// --- events -------------------------------------------------------------
+
+[gross, stones, touch, rate, loss].forEach((el) => el.addEventListener('input', render));
+
+chips.forEach((chip) => {
+  chip.addEventListener('click', () => {
+    touch.value = touchFromKarat(Number(chip.dataset.karat));
+    fineness.value = '';
+    render();
+  });
+});
+
+fineness.addEventListener('change', () => {
+  if (fineness.value) touch.value = touchFromFineness(Number(fineness.value));
+  render();
+});
+
+$('resetBtn').addEventListener('click', reset);
+$('addLineBtn').addEventListener('click', addLine);
+$('printBtn').addEventListener('click', () => window.print());
+
+render();
+
+// Offline support — the calculator keeps working with no network.
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./sw.js').catch(() => {});
+  });
+}
